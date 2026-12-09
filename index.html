@@ -2,270 +2,342 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Muhammad Kamil Khan | XR, 3D and Machine Learning Research</title>
-<meta name="description" content="Muhammad Kamil Khan: research in extended reality, 3D graphics and vision, and machine learning for interactive systems.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Kamil Khan | XR, Gaussian Splatting & Robot Learning</title>
+<meta name="claude:search" content="A dark, bold personal research website for a PhD applicant in XR and Gaussian Splatting. The hero is a live cloud of glowing coloured splats that visitors can push and throw with the mouse. Sections cover about, research highlights with stats, a project gallery with tilting cards and pop-up details, and contact. Portfolio, academic homepage.">
+<meta name="description" content="Muhammad Kamil Khan: physically interactive 3D Gaussian Splatting in standalone VR, real-to-sim for robot learning, and machine learning for interactive 3D systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
-
 <body>
 
-<header>
-  <div class="dateline"><span>Peshawar, Pakistan</span><span>XR · 3D · Machine Learning</span><span>Fall 2026 Edition</span></div>
-  <h1>Muhammad Kamil Khan</h1>
-  <p>Extended Reality • 3D Vision &amp; Graphics • Machine Learning for Interactive Systems</p>
+<header class="topnav">
+  <a class="mark" href="#top">M. Kamil <b>Khan</b></a>
   <nav>
+    <a href="#about">About</a>
     <a href="#research">Research</a>
-    <a href="#portfolio">Projects</a>
-    <a href="assets/Muhammad_Kamil_Khan_CV.pdf" target="_blank">CV</a>
-    <a href="#contact">Contact</a>
+    <a href="#projects">Projects</a>
+    <a class="keep" href="assets/Muhammad_Kamil_Khan_CV.pdf" target="_blank">CV ↗</a>
+    <a class="keep" href="#contact">Contact</a>
   </nav>
 </header>
 
-<section class="intro">
-  <h2>About Me</h2>
-  <div class="columns">
-  <p>I build and study interactive 3D systems and the AI behind them, with a focus on extended reality. This summer at the National University of Singapore I worked with Dr. Anand Bhojan on 3D Gaussian Splatting for standalone VR, and built a system that lets people physically interact with Gaussian Splatting objects directly on a Meta Quest 3. That project is what convinced me I want to do research. Alongside graphics, I am interested in machine learning and reinforcement learning, especially for perception and intelligent agents inside 3D environments.</p>
-  <p>Before that I spent several years building real-time interactive software: mobile games in Unity at two studios, an on-device AR recognition app for my final year project, and a computer vision project on cross-view road-image correspondence. I want to keep working on immersive environments that are not only visually convincing but physically meaningful to interact with.</p>
-  <p>Having grown up across the United States, Canada, and Pakistan, I am interested in how interactive systems can be made accessible and engaging for people in very different places.</p>
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <canvas id="splats" aria-label="Interactive cloud of Gaussian splats you can push and throw"></canvas>
+  <div class="hero-inner">
+    <p class="kicker"><span class="dot"></span>Applying to PhD programs · Fall 2027</p>
+    <h1>Muhammad<br><span class="outline">Kamil</span> <span class="grad">Khan</span></h1>
+    <p class="lede">I make reconstructed 3D worlds you can actually touch: Gaussian Splatting scenes with real physics, running on a standalone VR headset. Next, I want robots to learn inside them.</p>
+    <p class="hint">Drag to push the splats · <kbd>click</kbd> to throw them</p>
   </div>
-  <p style="text-align:left"><b>BS Computer Systems Engineering</b>, UET Peshawar, 2026 (GPA 3.61 / 4.00)</p>
-</section>
+  <div class="scroll-cue">Scroll</div>
+</div>
 
-<section>
-  <h2>Research Interests</h2>
-  <ul>
-    <li>Extended reality (XR) and immersive interaction</li>
-    <li>Machine learning for interactive 3D systems: on-device perception and learned scene representations</li>
-    <li>Reinforcement learning and intelligent agents in simulated and immersive environments</li>
-    <li>3D Gaussian Splatting, neural rendering, and real-time rendering on standalone hardware</li>
-    <li>Physics-based interaction and human factors of XR: presence, workload, and interaction fidelity</li>
-  </ul>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Gaussian Splatting</span><i>✦</i><span>Physics</span><i>✦</i><span>Extended Reality</span><i>✦</i><span>Real-to-Sim</span><i>✦</i><span>Robot Learning</span><i>✦</i><span>Meta Quest 3</span><i>✦</i><span>Computer Vision</span><i>✦</i>
+    <span>Gaussian Splatting</span><i>✦</i><span>Physics</span><i>✦</i><span>Extended Reality</span><i>✦</i><span>Real-to-Sim</span><i>✦</i><span>Robot Learning</span><i>✦</i><span>Meta Quest 3</span><i>✦</i><span>Computer Vision</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <p class="label reveal" data-n="01">About</p>
+  <h2 class="reveal">Worlds that look real<br>should <em>behave</em> real.</h2>
+  <div class="about">
+    <div class="reveal">
+      <p>I build and study interactive 3D systems and the AI behind them. This summer at the National University of Singapore I worked with Dr. Anand Bhojan on GraspGS: a system that lets people pick up, push and throw Gaussian Splatting objects directly on a Meta Quest 3.</p>
+      <p>That project is what convinced me I want to do research. When robotics researchers from IPAL saw it, they asked whether the same physically interactive scenes could be used to train robots, and that question has shaped what I want to work on next.</p>
+      <p>Before research, I spent years building real-time interactive software: mobile games in Unity at two studios, an on-device AR recognition app for my final-year project, and a cross-view road-image correspondence project with Dr. Fawad Ahmad at RIT. I grew up across the United States, Canada and Pakistan.</p>
+      <div class="chips">
+        <span>XR &amp; immersive interaction</span><span>3D Gaussian Splatting</span><span>Real-time rendering</span><span>Physics-based interaction</span><span>Real-to-sim for robots</span><span>ML / RL for 3D systems</span><span>Human factors of XR</span>
+      </div>
+    </div>
+    <div class="facts reveal">
+      <div><span>Status</span><b>PhD applicant, Fall 2027</b></div>
+      <div><span>Degree</span><b>BS Computer Systems Eng.<br>UET Peshawar, 2026</b></div>
+      <div><span>GPA</span><b>3.61 / 4.00</b></div>
+      <div><span>Citizenship</span><b>U.S. citizen</b></div>
+      <div><span>Based in</span><b>Peshawar, Pakistan</b></div>
+      <div><span>Tools</span><b>Unity · C# · Python · PyTorch · OpenCV</b></div>
+    </div>
+  </div>
 </section>
 
 <!-- ================= RESEARCH ================= -->
 <section id="research">
-  <h2>Research</h2>
+  <p class="label reveal" data-n="02">Research</p>
+  <h2 class="reveal">Making splats <em>physical</em>.</h2>
 
-  <div class="research-block">
-    <h3>Physics-Aware Gaussian Splatting Interaction in Standalone VR</h3>
-    <p class="meta">NUS School of Computing, Summer Research Internship 2026 • Supervisor: Dr. Anand Bhojan • Jul – Sep 2026</p>
-    <ul>
-      <li>Built a standalone VR system for physics-interactive manipulation of 3D Gaussian Splatting objects that runs natively on Meta Quest 3, without a tethered PC.</li>
-      <li>Designed and implemented a point-cloud-based convex-hull collision generation algorithm, 50–150x faster than standard voxelization-based approaches.</li>
-      <li>Designed a counterbalanced human-subjects study (IRB submitted) on physical interaction fidelity, using NASA-TLX and presence questionnaires.</li>
-      <li>Selected as 1 of 23 participants worldwide for the NUS Summer Research Internship.</li>
-    </ul>
-    <p class="note">Demo video available after paper submission.</p>
+  <div class="feature reveal">
+    <div class="feature-in">
+      <span class="tag hot">Submitted · IEEE AIxVR</span><span class="tag">NUS School of Computing · SRI 2026</span><span class="tag">Jul – Sep 2026</span>
+      <h3>GraspGS</h3>
+      <p class="sub">Physics-aware interaction with 3D Gaussian Splatting, running natively on a standalone Meta Quest 3. Supervised by Dr. Anand Bhojan.</p>
+      <div class="stats">
+        <div class="stat"><b>50–150×</b><span>faster collider generation than voxelization</span></div>
+        <div class="stat"><b>0 PCs</b><span>runs natively on Quest 3, no tether</span></div>
+        <div class="stat"><b>1 / 23</b><span>selected worldwide for NUS SRI 2026</span></div>
+        <div class="stat"><b>IRB</b><span>user study submitted: NASA-TLX + presence</span></div>
+      </div>
+      <ul>
+        <li>Built a standalone VR system where users pick up, push and throw Gaussian Splatting objects with physics. The systems I reviewed were PC-tethered or rendering-only.</li>
+        <li>Designed a point-cloud convex-hull method that builds collision shapes for splat objects, which have no explicit surface.</li>
+        <li>Designed a counterbalanced user study on physical interaction fidelity, measuring workload and presence.</li>
+        <li>Presented the system in a multi-hour session to French robotics researchers working with IPAL (CNRS · A*STAR · NUS), who were exploring physical Gaussian objects as robot training environments.</li>
+      </ul>
+      <p class="pub"><b>M. K. Khan</b> and A. Bhojan. <i>GraspGS: Enabling Physics-Aware Gaussian Splatting Interaction on Standalone VR.</i> Work-in-progress paper, submitted to IEEE AIxVR.</p>
+    </div>
   </div>
 
-  <div class="research-block">
-    <h3>Cross-View Correspondence for Road-Image Homography</h3>
-    <p class="meta">Remote, with Dr. Fawad Ahmad, Rochester Institute of Technology • Jan – Feb 2026</p>
-    <p>Investigated automatically finding four corresponding anchor points between side-view and top-down road images to estimate a homography. Experimented with feature matching (ORB, SIFT/FLANN, LoFTR with RANSAC), geometric cues (Hough and LSD line intersections), and SegFormer road segmentation.</p>
+  <div class="rgrid">
+    <div class="rcard reveal">
+      <span class="meta">Ongoing · independent</span>
+      <h3>Interactive Gaussian scenes for robot learning</h3>
+      <p>Exploring physically interactive Gaussian Splatting scenes as simulation environments for robot learning, building on the GraspGS collision pipeline.</p>
+    </div>
+    <div class="rcard reveal">
+      <span class="meta">Jan – Mar 2026 · with Dr. Fawad Ahmad, RIT</span>
+      <h3>Cross-view correspondence for road-image homography</h3>
+      <p>Aligning side-view and top-down road images for a traffic-intersection perception system. Tested ORB, SIFT/FLANN, LoFTR with RANSAC, Hough and LSD line cues, and SegFormer segmentation.</p>
+    </div>
   </div>
 
-  <h3>Publications</h3>
-  <p class="pub"><b>M. K. Khan</b> and A. Bhojan. <i>Physics-Aware Gaussian Splatting Interaction in Standalone Virtual Reality.</i> Manuscript in preparation for IEEE AIVR.</p>
-
-  <div class="button-row">
-    <a class="btn-primary" href="assets/Muhammad_Kamil_Khan_CV.pdf" target="_blank">Download CV</a>
-    <a class="btn-secondary" href="projects.html">Detailed Project Write-ups</a>
+  <div class="button-row reveal">
+    <a class="btn-primary" href="assets/Muhammad_Kamil_Khan_CV.pdf" target="_blank">Download CV ↓</a>
+    <a class="btn-secondary" href="projects.html">Project write-ups →</a>
   </div>
 </section>
-
 
 <!-- ================= PROJECTS ================= -->
-<section id="portfolio">
-<h2>Projects</h2>
+<section id="projects">
+  <p class="label reveal" data-n="03">Projects</p>
+  <h2 class="reveal">Things I've <em>built</em>.</h2>
 
-<div class="grid">
-
-  <div class="card" onclick="openModal('fyp')">
-    <img src="assets/fyp1.jpeg" alt="ARDetect recognizing electronic components in AR">
-    <h3>ARDetect: Offline AR Learning App</h3>
-    <p>On-device YOLOv8n detection + AR overlays (Final Year Project).</p>
+  <div class="pgrid">
+    <div class="card wide reveal" data-open="fyp">
+      <div class="img"><img src="assets/fyp1.jpeg" alt="ARDetect recognizing electronic components in AR"></div>
+      <div class="arrow">→</div>
+      <div class="body"><span class="meta">Final-year project · on-device ML + AR</span><h3>ARDetect</h3><p>YOLOv8n running fully offline on Android through ONNX and Unity Sentis, with AR overlays.</p></div>
+    </div>
+    <div class="card reveal" data-open="procedural">
+      <div class="img"><img src="assets/procedural.png" alt="Procedurally generated terrain"></div>
+      <div class="arrow">→</div>
+      <div class="body"><span class="meta">Unity · PCG · AI</span><h3>Procedural AI World</h3><p>Infinite chunked terrain with runtime NavMesh agents.</p></div>
+    </div>
+    <div class="card reveal" data-open="superhero">
+      <div class="img"><img src="assets/superhero.png" alt="Superhero 3D action game"></div>
+      <div class="arrow">→</div>
+      <div class="body"><span class="meta">Metal Heart Game Studios</span><h3>Superhero 3D Action</h3><p>Combat, traversal, cinematics. Shipped on iOS and Android.</p></div>
+    </div>
+    <div class="card wide reveal" data-open="fantasy">
+      <div class="img"><img src="assets/fantasy.png" alt="Recognition Without Dialogue scene"></div>
+      <div class="arrow">→</div>
+      <div class="body"><span class="meta">Unity · agents · interaction</span><h3>Recognition Without Dialogue</h3><p>An agent that shows awareness and trust through gaze, timing and proximity, with no words at all.</p></div>
+    </div>
+    <div class="card half reveal" data-open="racer">
+      <div class="img"><img src="assets/racer.jpg" alt="Reckless Racer 2D"></div>
+      <div class="arrow">→</div>
+      <div class="body"><span class="meta">Spark Game Studios · Google Play</span><h3>Reckless Racer</h3><p>My first published game: waypoint AI, laps, checkpoints.</p></div>
+    </div>
+    <div class="card half reveal" data-open="survival">
+      <div class="img"><img src="assets/survival.png" alt="Peko's Odyssey"></div>
+      <div class="arrow">→</div>
+      <div class="body"><span class="meta">Independent</span><h3>Peko's Odyssey</h3><p>2D action shooter with wave enemies and hand-made art.</p></div>
+    </div>
   </div>
-
-  <div class="card" onclick="openModal('procedural')">
-    <img src="assets/procedural.png" alt="Procedurally generated terrain">
-    <h3>Procedural AI World Generator</h3>
-    <p>Runtime terrain + NavMesh procedural agents.</p>
-  </div>
-
-  <div class="card" onclick="openModal('fantasy')">
-    <img src="assets/fantasy.png" alt="Recognition Without Dialogue scene">
-    <h3>Recognition Without Dialogue</h3>
-    <p>Non-verbal agent interaction prototype.</p>
-  </div>
-
-</div>
-
-<h3 class="subhead">Game Development</h3>
-<div class="grid">
-
-  <div class="card" onclick="openModal('superhero')">
-    <img src="assets/superhero.png" alt="Superhero 3D action game">
-    <h3>Superhero 3D Action Game (Studio)</h3>
-    <p>Combat, traversal, UI, animation workflow.</p>
-  </div>
-
-  <div class="card" onclick="openModal('racer')">
-    <img src="assets/racer.jpg" alt="Reckless Racer 2D">
-    <h3>Reckless Racer (2D)</h3>
-    <p>Waypoint AI + track design + UI flow.</p>
-  </div>
-
-  <div class="card" onclick="openModal('survival')">
-    <img src="assets/survival.png" alt="Peko's Odyssey">
-    <h3>Peko’s Odyssey</h3>
-    <p>Wave enemy spawner + combat logic.</p>
-  </div>
-</div>
 </section>
 
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <p class="label reveal" data-n="04">Contact</p>
+  <h2 class="reveal">Let's <em>talk</em>.</h2>
+  <a class="big reveal" href="mailto:kamilkhan6850@gmail.com">kamilkhan6850@gmail.com</a>
+  <div class="links reveal">
+    <a class="btn-secondary" href="https://github.com/KamilKhan23" target="_blank">GitHub ↗</a>
+    <a class="btn-secondary" href="https://linkedin.com/in/muhammad-kamil-khan-0196a3271/" target="_blank">LinkedIn ↗</a>
+    <a class="btn-secondary" href="assets/Muhammad_Kamil_Khan_CV.pdf" target="_blank">CV ↗</a>
+  </div>
+</section>
 
+<footer><span>© 2026 Muhammad Kamil Khan</span><span>Built in Peshawar · Splats rendered live in your browser</span></footer>
 
 <!-- ================= MODALS ================= -->
+<div id="fyp" class="modal"><div class="modal-content">
+  <span class="close">&times;</span>
+  <span class="meta">Final-year project · 4-person team</span>
+  <h2>ARDetect</h2>
+  <div class="modal-gallery"><img src="assets/fyp1.jpeg" alt="ARDetect detection view"><img src="assets/fyp2.jpeg" alt="ARDetect AR overlay"></div>
+  <p>An Android app that recognizes electronic components (breadboard, LED, Arduino) through the phone camera and places matching 3D models in AR, with an offline chatbot that answers questions about each part.</p>
+  <p>I owned the model side: merged datasets and trained a 3-class YOLOv8n detector (mAP50 of 0.993 / 0.848 / 0.995 for breadboard / LED / Arduino), then built the deployment pipeline that runs the model on-device as ONNX through Unity Sentis, fully offline.</p>
+  <p class="meta">Unity AR Foundation · YOLOv8n · ONNX · Unity Sentis · Python · Google Colab</p>
+  <div class="button-row"><a class="btn-secondary" href="projects.html">Full write-up →</a></div>
+</div></div>
 
-<!-- Procedural -->
-<div id="procedural" class="modal">
-  <div class="modal-content">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <h2>Procedural AI World Generator</h2>
-
-    <div class="modal-gallery">
-      <img src="assets/procedural.png" alt="Procedurally generated terrain">
-    </div>
-
-    <p>Chunk-based infinite terrain with runtime NavMesh and AI roaming behavior, seeded worlds, and difficulty modes.</p>
-    <p><b>Tech:</b> Unity • NavMesh • Procedural Generation</p>
-    <div class="button-row">
-      <a class="btn-primary" href="https://github.com/KamilKhan23/Procedural-AI-Chunked-World" target="_blank">GitHub</a>
-      <a class="btn-primary" href="https://www.youtube.com/watch?v=yVf1r7poS2M" target="_blank">Demo Video</a>
-      <a class="btn-secondary" href="projects.html">Full Write-up</a>
-    </div>
+<div id="procedural" class="modal"><div class="modal-content">
+  <span class="close">&times;</span>
+  <span class="meta">Unity · NavMesh · procedural generation</span>
+  <h2>Procedural AI World</h2>
+  <div class="modal-gallery"><img src="assets/procedural.png" alt="Procedurally generated terrain"><img src="assets/ai2.png" alt="AI agents on generated terrain"></div>
+  <p>Chunk-based infinite terrain with runtime NavMesh and AI roaming behavior, seeded worlds, and difficulty modes.</p>
+  <div class="button-row">
+    <a class="btn-primary" href="https://github.com/KamilKhan23/Procedural-AI-Chunked-World" target="_blank">GitHub ↗</a>
+    <a class="btn-primary" href="https://www.youtube.com/watch?v=yVf1r7poS2M" target="_blank">Demo video ↗</a>
+    <a class="btn-secondary" href="projects.html">Full write-up →</a>
   </div>
-</div>
+</div></div>
 
-
-<!-- SUPERHERO -->
-<div id="superhero" class="modal">
-  <div class="modal-content">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <h2>Superhero 3D Action Game (Studio)</h2>
-
-    <div class="modal-gallery">
-      <img src="assets/superhero.png" alt="Superhero 3D action game">
-    </div>
-
-    <p>Gameplay, traversal mechanics, UI, VFX, cinematic scenes.</p>
-
-    <p>During development of Superhero 3D Action at Metal Heart Game Studios, I contributed to gameplay implementation, traversal mechanics, and the overall feel of the character. I worked on core combat interactions, player movement tuning, and animation blending to make actions responsive and readable. I also helped design and integrate UI flow, HUD transitions, and user feedback elements, and built several cinematic moments with Cinemachine, camera angles, and VFX triggers.</p>
-
-    <div class="button-row">
-      <a class="btn-primary" href="https://apps.apple.com/us/app/super-hero-justice-war-league/id1644682510" target="_blank">App Store</a>
-      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.cp.superherojusticewarlegends" target="_blank">Play Store</a>
-    </div>
+<div id="superhero" class="modal"><div class="modal-content">
+  <span class="close">&times;</span>
+  <span class="meta">Metal Heart Game Studios · 2024 – 2025</span>
+  <h2>Superhero 3D Action</h2>
+  <div class="modal-gallery"><img src="assets/superhero.png" alt="Superhero 3D action game"></div>
+  <p>I contributed to gameplay implementation, traversal mechanics, and the overall feel of the character. I worked on core combat interactions, player movement tuning, and animation blending to make actions responsive and readable. I also helped design and integrate UI flow, HUD transitions, and user feedback elements, and built several cinematic moments with Cinemachine, camera angles, and VFX triggers.</p>
+  <div class="button-row">
+    <a class="btn-primary" href="https://apps.apple.com/us/app/super-hero-justice-war-league/id1644682510" target="_blank">App Store ↗</a>
+    <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.cp.superherojusticewarlegends" target="_blank">Play Store ↗</a>
   </div>
-</div>
+</div></div>
 
-
-<!-- Racer -->
-<div id="racer" class="modal">
-  <div class="modal-content">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <h2>Reckless Racer 2D</h2>
-
-    <div class="modal-gallery">
-      <img src="assets/racer.jpg" alt="Reckless Racer gameplay">
-      <img src="assets/racer2.jpg" alt="Reckless Racer menu">
-    </div>
-
-    <p>Reckless Racer 2D is the first game I built and published, during my internship at Spark Game Studios: racing AI with waypoint navigation, lap and checkpoint tracking, UI, 2D physics, scoring, and Google Ads integration. It taught me gameplay loops and the full release pipeline.</p>
-    <div class="button-row">
-      <a class="btn-secondary" href="https://www.linkedin.com/posts/muhammad-kamil-khan-0196a3271_unity-unity2d-gamedev-activity-7165299877722112000-wpJv" target="_blank">LinkedIn Post</a>
-    </div>
+<div id="fantasy" class="modal"><div class="modal-content">
+  <span class="close">&times;</span>
+  <span class="meta">Unity · non-verbal agents</span>
+  <h2>Recognition Without Dialogue</h2>
+  <div class="modal-gallery"><img src="assets/fantasy.png" alt="Recognition Without Dialogue scene"><img src="assets/nar2.png" alt="Recognition Without Dialogue second scene"></div>
+  <p>A minimal Unity experience where familiarity and trust emerge non-verbally through proximity, time, and subtle environmental response.</p>
+  <div class="button-row">
+    <a class="btn-primary" href="https://github.com/KamilKhan23/Recognition-Without-Dialogue" target="_blank">GitHub ↗</a>
+    <a class="btn-primary" href="https://youtu.be/U3J7lswDd6k" target="_blank">Demo video ↗</a>
+    <a class="btn-secondary" href="assets/writing_sample.pdf" target="_blank">Writing sample ↗</a>
   </div>
-</div>
+</div></div>
 
+<div id="racer" class="modal"><div class="modal-content">
+  <span class="close">&times;</span>
+  <span class="meta">Spark Game Studios · 2023</span>
+  <h2>Reckless Racer</h2>
+  <div class="modal-gallery"><img src="assets/racer.jpg" alt="Reckless Racer gameplay"><img src="assets/racer2.jpg" alt="Reckless Racer menu"></div>
+  <p>The first game I built and published, during my internship at Spark Game Studios: racing AI with waypoint navigation, lap and checkpoint tracking, UI, 2D physics, scoring, and ad integration. It taught me gameplay loops and the full release pipeline.</p>
+  <div class="button-row"><a class="btn-secondary" href="https://www.linkedin.com/posts/muhammad-kamil-khan-0196a3271_unity-unity2d-gamedev-activity-7165299877722112000-wpJv" target="_blank">LinkedIn post ↗</a></div>
+</div></div>
 
-<!-- FYP -->
-<div id="fyp" class="modal">
-  <div class="modal-content">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <h2>ARDetect: Offline AR Learning App for Electronics</h2>
-
-    <div class="modal-gallery">
-      <img src="assets/fyp1.jpeg" alt="ARDetect detection view">
-      <img src="assets/fyp2.jpeg" alt="ARDetect AR overlay">
-    </div>
-
-    <p>Final Year Project (4-person team). An Android app that recognizes electronic components (breadboard, LED, Arduino) through the phone camera and places matching 3D models in AR, with an offline chatbot that answers questions about each part.</p>
-    <p>I owned the model side: merged datasets and trained a 3-class YOLOv8n detector (mAP50 of 0.993 / 0.848 / 0.995 for breadboard / LED / Arduino), then built the deployment pipeline that runs the model on-device as ONNX through Unity Sentis, fully offline.</p>
-    <p><b>Tech:</b> Unity AR Foundation • YOLOv8n • ONNX • Unity Sentis • Python • Google Colab</p>
-    <div class="button-row">
-      <a class="btn-secondary" href="projects.html">Full Write-up</a>
-    </div>
-  </div>
-</div>
-
-
-<!-- Fantasy -->
-<div id="fantasy" class="modal">
-  <div class="modal-content">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <h2>Recognition Without Dialogue</h2>
-
-    <div class="modal-gallery">
-      <img src="assets/fantasy.png" alt="Recognition Without Dialogue scene">
-    </div>
-
-    <p>A minimal Unity experience where familiarity and trust emerge non-verbally through proximity, time, and subtle environmental response.</p>
-
-    <div class="button-row">
-      <a class="btn-primary" href="https://github.com/KamilKhan23/Recognition-Without-Dialogue" target="_blank">GitHub</a>
-      <a class="btn-primary" href="https://youtu.be/U3J7lswDd6k" target="_blank">Demo Video</a>
-      <a class="btn-secondary" href="assets/writing_sample.pdf" target="_blank">Writing Sample</a>
-    </div>
-  </div>
-</div>
-
-
-<!-- Survival -->
-<div id="survival" class="modal">
-  <div class="modal-content">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <h2>Peko’s Odyssey</h2>
-
-    <div class="modal-gallery">
-      <img src="assets/survival.png" alt="Peko's Odyssey gameplay">
-      <img src="assets/peko2.png" alt="Peko's Odyssey character">
-    </div>
-
-    <p>Peko’s Odyssey is a 2D action shooter I am developing independently, featuring player combat, wave-based enemies, shooting mechanics, score tracking, particles, and custom art and animations created in Photoshop.</p>
-  </div>
-</div>
-
-
-<section id="contact">
-<h2>Contact</h2>
-<p>Email: <a href="mailto:kamilkhan6850@gmail.com">kamilkhan6850@gmail.com</a></p>
-<p>GitHub: <a href="https://github.com/KamilKhan23">github.com/KamilKhan23</a></p>
-<p>LinkedIn: <a href="https://linkedin.com/in/muhammad-kamil-khan-0196a3271/">linkedin.com/in/muhammad-kamil-khan-0196a3271</a></p>
-</section>
-
-<footer>© 2026 Muhammad Kamil Khan</footer>
+<div id="survival" class="modal"><div class="modal-content">
+  <span class="close">&times;</span>
+  <span class="meta">Independent</span>
+  <h2>Peko's Odyssey</h2>
+  <div class="modal-gallery"><img src="assets/survival.png" alt="Peko's Odyssey gameplay"><img src="assets/peko2.png" alt="Peko's Odyssey character"></div>
+  <p>A 2D action shooter I am developing independently, with player combat, wave-based enemies, shooting mechanics, score tracking, particles, and custom art and animations made in Photoshop.</p>
+</div></div>
 
 <script>
-function openModal(id){document.getElementById(id).style.display="flex";}
-function closeModal(){document.querySelectorAll('.modal').forEach(m=>m.style.display="none");}
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal();}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-</script>
+/* ---------- modals ---------- */
+const openModal = id => { const m = document.getElementById(id); m.style.display = "flex"; document.body.style.overflow = "hidden"; };
+const closeModal = () => { document.querySelectorAll(".modal").forEach(m => m.style.display = "none"); document.body.style.overflow = ""; };
+document.querySelectorAll("[data-open]").forEach(c => c.addEventListener("click", () => openModal(c.dataset.open)));
+document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m || e.target.classList.contains("close")) closeModal(); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- 3D tilt on project cards ---------- */
+if (matchMedia("(hover:hover)").matches) {
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => card.style.transform = "");
+  });
+}
+
+/* ---------- Gaussian splat field: drag to push, click to throw ---------- */
+(() => {
+  const cv = document.getElementById("splats"), ctx = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const COLORS = ["#ff5c8a", "#ffb547", "#4de1ff", "#8b7bff", "#ffffff"];
+  let W, H, DPR, cx, cy, S;
+
+  // soft gaussian sprites, one per colour
+  const sprites = COLORS.map(col => {
+    const s = document.createElement("canvas"); s.width = s.height = 64;
+    const g = s.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, col); gr.addColorStop(.35, col + "88"); gr.addColorStop(1, col + "00");
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return s;
+  });
+
+  // three "reconstructed objects": a ball, a cube and a torus
+  const pts = [], rnd = (a, b) => a + Math.random() * (b - a);
+  function add(x, y, z, palette) {
+    pts.push({ hx: x, hy: y, hz: z, dx: 0, dy: 0, vx: 0, vy: 0,
+      sx: rnd(.6, 1.3), sy: rnd(.4, .9), rot: rnd(0, Math.PI), a: rnd(.35, .9),
+      c: palette[(Math.random() * palette.length) | 0] });
+  }
+  const N = innerWidth < 700 ? 650 : 1300;
+  for (let i = 0; i < N * .4; i++) {            // ball
+    const u = rnd(-1, 1), t = rnd(0, 6.283), r = 1.05 * Math.cbrt(Math.random()) * .25 + .8;
+    const s = Math.sqrt(1 - u * u); add(-1.2 + r * s * Math.cos(t) * .95, -.25 + r * u * .95, r * s * Math.sin(t) * .95, [0, 0, 1, 4]);
+  }
+  for (let i = 0; i < N * .3; i++) {            // cube (surface)
+    const f = (Math.random() * 6) | 0, a = rnd(-.7, .7), b = rnd(-.7, .7), k = f % 2 ? .7 : -.7;
+    const p = f < 2 ? [k, a, b] : f < 4 ? [a, k, b] : [a, b, k];
+    add(1.35 + p[0], .55 + p[1], p[2], [2, 2, 3, 4]);
+  }
+  for (let i = 0; i < N * .3; i++) {            // torus
+    const u = rnd(0, 6.283), v = rnd(0, 6.283), R = .85, r = .28;
+    add(.35 + (R + r * Math.cos(v)) * Math.cos(u), -1.25 + r * Math.sin(v) * .9, (R + r * Math.cos(v)) * Math.sin(u), [1, 1, 3, 4]);
+  }
+
+  let mx = -9999, my = -9999, down = false, ang = 0, raf;
+  function resize() {
+    DPR = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    const wide = W > 900; cx = wide ? W * .72 : W * .5; cy = wide ? H * .42 : H * .26; S = Math.min(W, H) * (wide ? .19 : .2);
+  }
+  addEventListener("resize", resize); resize();
+  const pos = e => { const r = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; mx = t.clientX - r.left; my = t.clientY - r.top; };
+  cv.addEventListener("pointermove", pos);
+  cv.addEventListener("pointerdown", e => { pos(e); down = true; });
+  cv.addEventListener("pointerup", () => down = false);
+  cv.addEventListener("pointerleave", () => { down = false; mx = my = -9999; });
+  cv.addEventListener("click", e => {          // throw: radial impulse
+    pos(e);
+    for (const p of pts) { const dx = p.px - mx, dy = p.py - my, d = Math.hypot(dx, dy) + 1;
+      if (d < 260) { const f = (260 - d) / 260 * 34; p.vx += dx / d * f; p.vy += dy / d * f - 4 * (1 - d / 260); } }
+  });
+
+  function frame() {
+    ang += reduce ? 0 : .0026;
+    const ca = Math.cos(ang), sa = Math.sin(ang), tilt = .32, ct = Math.cos(tilt), st = Math.sin(tilt);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    const R = down ? 170 : 120;
+    for (const p of pts) {
+      // rotate around y, then tilt around x
+      let x = p.hx * ca + p.hz * sa, z = -p.hx * sa + p.hz * ca, y = p.hy;
+      const y2 = y * ct - z * st, z2 = y * st + z * ct;
+      const persp = 3.6 / (3.6 + z2), bx = cx + x * S * persp, by = cy + y2 * S * persp;
+      // physics in screen space: spring home + mouse repulsion + damping
+      const ddx = bx + p.dx - mx, ddy = by + p.dy - my, d = Math.hypot(ddx, ddy);
+      if (d < R) { const f = (1 - d / R) * (down ? 3.2 : 1.6); p.vx += ddx / (d + .1) * f; p.vy += ddy / (d + .1) * f; }
+      p.vx += -p.dx * .018; p.vy += -p.dy * .018 + (Math.abs(p.dx) + Math.abs(p.dy) > 30 ? .12 : 0);
+      p.vx *= .9; p.vy *= .9; p.dx += p.vx; p.dy += p.vy;
+      p.px = bx + p.dx; p.py = by + p.dy;
+      const sz = 10 * persp * (S / 160);
+      ctx.globalAlpha = p.a * Math.min(1, .45 + persp * .5);
+      ctx.setTransform(DPR, 0, 0, DPR, p.px * DPR, p.py * DPR); ctx.rotate(p.rot + ang * .5); ctx.scale(p.sx, p.sy);
+      ctx.drawImage(sprites[p.c], -sz, -sz, sz * 2, sz * 2);
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+    raf = requestAnimationFrame(frame);
+  }
+  // only animate while the hero is on screen
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) frame(); }).observe(cv);
+})();
+</script>
 </body>
 </html>
